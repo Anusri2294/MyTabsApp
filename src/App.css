@@ -1,38 +1,179 @@
 .App {
   text-align: center;
 }
+/* Tabs style starts */
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.tab-form{
   display: flex;
-  flex-direction: column;
+  background-color: rgb(217, 174, 228);
+  padding: 5px;
+}
+
+  .tabs {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #2d0435;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 7px;
+}
+  
+.tabs.active {
+  background: #b379ae;
+  color: #7a158f;
 }
 
-.App-link {
-  color: #61dafb;
+.error{
+  display: block;
+  color: red;
+  font-size: small;
+}
+.btn-block{
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.action-btn{
+    background-color: #9a34ab;
+    padding: 10px 10px;
+    margin: 5px;
+    color: white;
+    cursor: pointer;
+    border-radius: 12px;
+    width: 200px;
+    border: 1px solid purple;
+    font-size: 16px;
+}
+.submit-action-btn{
+  background-color: #dd3b8c;
+    padding: 10px 10px;
+    margin: 5px;
+    color: white;
+    cursor: pointer;
+    border-radius: 12px;
+    width: 200px;
+    border: 1px solid rgb(128, 0, 85);
+    font-size: 16px;
+}
+/* Tabs style ends */
+
+/* profile tab css starts */
+ .tab-block {
+  --surface: #ffffff;
+  --text: #172033;
+  --border: #dd9ed5;
+  --error: #c0262d;
+  --error-bg: #fff3f3;
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 28px;
+  text-align: left;
+  color: var(--text);
+  background: #dfd3d3;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.tab-block .field-block { 
+  display: grid; gap: 6px; 
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.tab-block .field-block label { 
+  font-size: 0.9rem; font-weight: 600; 
 }
+
+.tab-block .field-block input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.tab-block .field-block input:focus {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgba(240, 97, 233, 0.3);
+  border: 2px solid rgb(160, 19, 179);
+}
+
+.tab-block .field-block input:has(+ .error) {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.tab-block .error { font-size: 0.82rem; color: var(--error); }
+
+/* profile tabs css ends */
+
+
+/* interests tab css starts */
+.tab-block .field-block > div {
+  display: flex;
+  flex-direction: row-reverse;  
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: #ffffff;
+  border: 1px solid #dd9ed5;
+  border-radius: 8px;
+}
+
+.tab-block .field-block > div:has(input:checked) {
+  background: #f6e6f8;
+  border-color: #9a34ab;
+}
+
+.tab-block .field-block input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: #9a34ab;
+  cursor: pointer;
+}
+/* interests tab css ends */
+
+/* settings css starts */
+.tab-block.dark-theme {
+  background: #2b2033;
+  border-color: #6b3a75;
+  color: #ffffff;
+}
+
+.tab-block.light-theme {
+  background: #f8eef9;
+  color: #172033;
+}
+
+.dark-theme label,
+.light-theme label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 11px 12px;
+  border: 1px solid #dd9ed5;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tab-block label:has(input:checked) {
+  border-color: #9a34ab;
+  background: rgba(154, 52, 171, 0.2);
+}
+
+.tab-block input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #c04fd3;
+}
+/* settings css ends */
